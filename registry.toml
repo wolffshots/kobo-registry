@@ -26,6 +26,7 @@ nh_name     = "NickelKPM"
   "v0.16.1" = "415ab268f972e4af8900e6a4d7f9a4c6141dee21bc239723536600ac5aee6484"
   "v0.17.0" = "045ed8a0b4700198295b673840aad6f3d8cf51d6d314eb50a0a73212f8fd56da"
   "v0.17.1" = "3b1846f51a1e877033d471fba55dbb10a642bbc7e06e617e3d4023b752fc2da4"
+  "v0.17.2" = "987c573c20cd9554f2e701730ae819502be190a61d7c0ffcc104c5246c5658a8"
 
   # Firmware 6.x build (kpm >= 0.13.0). Kobo.tgz holds the Qt 5 and the Qt 6
   # hook plus the seed folder. Tested on 6.0.279225 in the kfw vm emulator
@@ -41,6 +42,7 @@ nh_name     = "NickelKPM"
     "v0.16.1" = "1f4d0bc6aa52a37b2f0e5b68d6ba49e1b5a12c603aa57f7d0b727e7e67eb64f0"
     "v0.17.0" = "16eb6217c017f98f5457a54934e4ca0cd4ca128937e254d924db17a847de5046"
     "v0.17.1" = "82462ee6b49b4617a6fbee6019d411701398a5219cd8f930f737301e1cbc39b4"
+    "v0.17.2" = "84850f329c9462336bc5266add23965ace55ceab2db808da48db8b9f413ffa1c"
 
 # NickelClock ships its KoboRoot.tgz wrapped in a release zip (kpm >= 0.4.0
 # unwraps those) and self-uninstalls when its shipped trigger file is deleted
