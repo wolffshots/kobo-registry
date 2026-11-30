@@ -1,0 +1,72 @@
+# Finds new upstream releases of the packages that have a checksums table,
+# adds their sha256 to registry.toml and opens a pull request.
+#
+# kfw test does not run here: it needs a Kobo firmware index, and kfw must not
+# fetch firmware on a schedule or publish it. Run the verify step from the
+# pull request body on a computer with a kfw firmware index before you merge.
+#
+# The repository setting "Allow GitHub Actions to create and approve pull
+# requests" (Settings > Actions > General) must be on.
+name: New release checksums
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: new-releases
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: chore/new-release-checksums
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Find new releases
+        id: find
+        run: python3 scripts/release_checksums.py update --summary "$RUNNER_TEMP/summary.md"
+
+      - name: Job summary
+        if: always()
+        run: cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Push the branch and open or update the pull request
+        if: fromJSON(steps.find.outputs.added || '0') > 0
+        env:
+          TITLE: "feat(registry): add checksums for ${{ steps.find.outputs.title }}"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git commit -am "$TITLE"
+          # The branch is rebuilt from main on each run, so it always holds
+          # every release that main does not have yet.
+          git push --force origin "$BRANCH"
+          repo="$GITHUB_REPOSITORY"
+          number=$(gh api "repos/$repo/pulls?head=${repo%%/*}:$BRANCH&state=open" --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh api -X PATCH "repos/$repo/pulls/$number" -f title="$TITLE" -F body=@"$RUNNER_TEMP/summary.md" >/dev/null
+            echo "Updated pull request #$number"
+          else
+            gh api "repos/$repo/pulls" -f title="$TITLE" -f head="$BRANCH" -f base=main \
+              -F body=@"$RUNNER_TEMP/summary.md" --jq '"Opened pull request #\(.number)"'
+          fi
+
+      - name: Fail on a problem
+        if: fromJSON(steps.find.outputs.problems || '0') > 0
+        run: |
+          echo "::error::The release check found problems. See the job summary."
+          exit 1
