@@ -389,6 +389,7 @@ Hardcover=false
   "v0.3.0" = "97deb4f0aaba9e40499f77d77ad8a5af5d4c215950686e9dc48c7633c4dbdad4"
   "v0.4.0" = "d2f43a6e61bff1556646d0c39249582f9e38313e762bd726742071df7b0d4957"
   "v0.4.1" = "38b71746cc4ccbd97fa2708de62bf57cc09aac7ae7ad3d9d4c11e25b09952b1f"
+  "v0.4.2" = "917c9e98e368baba745eabeb70b5c49bd29cecd478adf3af58c2057e53da64bc"
 
   # Firmware 6.x: Kobo.tgz has the Qt 5 and the Qt 6 build. The mod writes its
   # uninstall flag and NickelMenu file at the first start. Tested on 6.0.279225
@@ -400,6 +401,7 @@ Hardcover=false
     [packages.nickelsync.fw6.checksums]
     "v0.4.0" = "7eea01afa1076fd3892bd8f323b3c0620dce5fb69a1ee14d026741362935ae50"
     "v0.4.1" = "9d152ac0b64a8b8da4f76e82c11c503e1a9c3f39ecbd5d0a7b4557fefc36b777"
+    "v0.4.2" = "d36affb74f8a3265329c19a929e8344269a2d2a559bae32920a45a2e7a1cce62"
 
 # NickelHome uninstalls when a trigger file is CREATED (nh_info.uninstall_flag =
 # NHM_CONFIG_DIR "/uninstall" in src/nickelhome.cc); the tarball ships only doc +
